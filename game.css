@@ -1,0 +1,674 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: #12083f;
+}
+
+/* ФОН */
+
+.background {
+    position: fixed;
+    inset: 0;
+    background-image: url("images/background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -2;
+}
+
+/* ЗАГРУЗКА */
+
+#loading {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 24px;
+
+    background: transparent;
+
+    z-index: 10;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ОСНОВНОЙ ЭКРАН */
+
+#letters {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 5vw;
+
+    z-index: 2;
+}
+
+/* ПИСЬМА */
+
+.letter {
+    position: relative;
+
+    width: min(360px, 27vw);
+    min-width: 280px;
+
+    aspect-ratio: 1.45 / 1;
+
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    padding: 18% 15% 14%;
+
+    color: #3b204c;
+
+    filter:
+        drop-shadow(0 12px 10px rgba(0, 0, 0, 0.35));
+
+    transition:
+        transform 0.25s ease,
+        filter 0.25s ease;
+}
+
+/* Левое письмо смотрит к центру */
+
+.letter.left {
+    background-image: url("images/letter_1.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    transform: rotate(-5deg);
+
+/* Правое письмо смотрит к центру */
+}
+
+.letter.right {
+    background-image: url("images/letter_2.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    transform: rotate(5deg);
+}
+
+/* При наведении слегка увеличивается */
+
+.letter.left:hover {
+    transform: rotate(-5deg) scale(1.04);
+}
+
+.letter.right:hover {
+    transform: rotate(5deg) scale(1.04);
+}
+
+/* СОДЕРЖИМОЕ */
+
+.letter-content {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+
+.letter.right h2,
+.letter.right p {
+    display: none;
+}
+
+/* Номер письма */
+
+.letter-label {
+    margin-bottom: 8px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(14px, 1.4vw, 19px);
+    font-weight: bold;
+
+    color: #6d4772;
+}
+
+/* Заголовок */
+
+.letter h2 {
+    margin: 5px 0 12px;
+
+    font-size: clamp(20px, 2vw, 30px);
+
+    color: #b52d87;
+
+    line-height: 1.05;
+}
+
+/* Текст */
+
+.letter p {
+    margin: 0;
+
+    font-size: clamp(14px, 1.35vw, 18px);
+
+    line-height: 1.45;
+
+    color: #4d3154;
+}
+
+/* КНОПКА */
+
+#nextBtn {
+    position: absolute;
+
+    left: 50%;
+    bottom: 12%;
+
+    transform: translateX(-50%);
+
+    padding: 14px 35px;
+
+    border: 2px solid white;
+    border-radius: 18px;
+
+    background: linear-gradient(
+        135deg,
+        #f044ae,
+        #8d6cff
+    );
+
+    color: white;
+
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.35);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#nextBtn:hover {
+    transform: translateX(-50%) scale(1.05);
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.45);
+}
+
+/* ТЕЛЕФОН */
+
+@media (max-width: 700px) {
+
+    html,
+    body {
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    #letters {
+        position: relative;
+
+        min-height: 100vh;
+
+        flex-direction: column;
+
+        justify-content: center;
+        gap: 30px;
+
+        padding: 40px 20px 120px;
+    }
+
+    .letter {
+        width: min(88vw, 360px);
+        min-width: 0;
+    }
+
+    .letter.left {
+        transform: rotate(-3deg);
+    }
+
+    .letter.right {
+        transform: rotate(3deg);
+    }
+
+    .letter.left:hover {
+        transform: rotate(-3deg) scale(1.02);
+    }
+
+    .letter.right:hover {
+        transform: rotate(3deg) scale(1.02);
+    }
+
+    #nextBtn {
+        position: fixed;
+
+        bottom: 25px;
+
+        font-size: 16px;
+        padding: 12px 30px;
+    }
+}
+
+/* Убираем старые надписи поверх изображений писем */
+.letter h2,
+.letter p {
+    display: none !important;
+}
+
+.letter-label {
+    display: none !important;
+}
+
+/* ОКНО ПИСЬМА */
+
+.letter-modal {
+    position: fixed;
+    inset: 0;
+
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+
+    background: rgba(10, 0, 40, 0.75);
+    backdrop-filter: blur(5px);
+}
+
+.letter-window {
+    position: relative;
+
+    width: min(650px, 90vw);
+    max-height: 80vh;
+
+    padding: 60px 55px;
+
+    overflow-y: auto;
+
+    background:
+        linear-gradient(
+            rgba(255, 248, 220, 0.96),
+            rgba(245, 225, 175, 0.96)
+        );
+
+    border: 3px solid #b8894d;
+    border-radius: 12px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.55);
+
+    color: #3b204c;
+
+    text-align: center;
+
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.letter-window h2 {
+    margin: 0;
+
+    font-size: clamp(28px, 4vw, 42px);
+
+    color: #8d3d75;
+}
+
+.letter-divider {
+    width: 70%;
+    height: 2px;
+
+    margin: 20px auto 30px;
+
+    background: #b8894d;
+}
+
+.letter-window p {
+    margin: 0;
+
+    font-size: clamp(18px, 2vw, 23px);
+
+    line-height: 1.7;
+
+    white-space: pre-line;
+}
+
+.letter-close {
+    position: absolute;
+
+    top: 12px;
+    right: 18px;
+
+    width: 42px;
+    height: 42px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #b52d87;
+
+    color: white;
+
+    font-size: 30px;
+    line-height: 42px;
+
+    cursor: pointer;
+}
+
+.letter-close:hover {
+    transform: scale(1.08);
+}
+
+
+/* ТЕЛЕФОН */
+
+@media (max-width: 700px) {
+
+    .letter-modal {
+        padding: 15px;
+    }
+
+    .letter-window {
+        width: 94vw;
+        max-height: 85vh;
+
+        padding: 50px 25px 35px;
+    }
+
+    .letter-window p {
+        font-size: 18px;
+        line-height: 1.6;
+    }
+
+}
+
+@media (max-width: 700px) {
+    .letter {
+        width: 42vw;
+        max-width: 320px;
+    }
+
+    .letter.left {
+        left: 3vw;
+    }
+
+    .letter.right {
+        right: 3vw;
+    }
+
+    #nextBtn {
+        bottom: 25px;
+    }
+}
+
+/* =================================
+   ЭКРАН С ИЗВИНЕНИЕМ
+================================= */
+
+#apologyScreen {
+    position: fixed;
+    inset: 0;
+
+    z-index: 20;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(80, 30, 100, 0.25),
+            rgba(10, 0, 35, 0.45)
+        );
+}
+
+
+.apology-paper {
+    position: relative;
+
+    width: min(720px, 90vw);
+    max-height: 82vh;
+
+    overflow-y: auto;
+
+    padding: 60px 65px;
+
+    background:
+        linear-gradient(
+            rgba(255, 248, 220, 0.97),
+            rgba(241, 218, 170, 0.97)
+        );
+
+    border: 3px solid #b8894d;
+    border-radius: 8px;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.55);
+
+    text-align: center;
+
+    color: #3b204c;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+}
+
+
+.apology-decoration {
+    font-size: 30px;
+
+    color: #b8894d;
+
+    margin-bottom: 10px;
+}
+
+
+.apology-paper h1 {
+    margin: 0;
+
+    font-size: clamp(28px, 4vw, 46px);
+
+    color: #8d3d75;
+}
+
+
+.apology-line {
+    width: 65%;
+
+    height: 2px;
+
+    margin: 25px auto;
+
+    background: #b8894d;
+}
+
+
+.apology-paper p {
+    margin: 0 auto;
+
+    max-width: 570px;
+
+    font-size: clamp(18px, 2vw, 24px);
+
+    line-height: 1.75;
+
+    white-space: pre-line;
+}
+
+
+#apologyNextBtn {
+    margin-top: 35px;
+
+    padding: 14px 28px;
+
+    border: 2px solid white;
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f044ae,
+            #8d6cff
+        );
+
+    color: white;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.35);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+#apologyNextBtn:hover {
+    transform: scale(1.05);
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.45);
+}
+
+
+/* =================================
+   ФИНАЛ
+================================= */
+
+#finalScreen {
+    position: fixed;
+    inset: 0;
+
+    z-index: 30;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(70, 30, 100, 0.35),
+            rgba(10, 0, 35, 0.75)
+        );
+
+    padding: 25px;
+}
+
+
+.final-message {
+    width: min(650px, 90vw);
+
+    padding: 55px 35px;
+
+    text-align: center;
+
+    color: white;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+}
+
+
+.final-star {
+    font-size: 42px;
+
+    margin-bottom: 15px;
+
+    color: #ffd6f5;
+}
+
+
+.final-message h1 {
+    margin: 0 0 20px;
+
+    font-size: clamp(30px, 5vw, 52px);
+}
+
+
+.final-message p {
+    font-size: clamp(18px, 3vw, 25px);
+
+    line-height: 1.6;
+}
+
+
+/* =================================
+   ТЕЛЕФОН
+================================= */
+
+@media (max-width: 700px) {
+
+    #apologyScreen {
+        padding: 15px;
+    }
+
+
+    .apology-paper {
+        width: 94vw;
+
+        max-height: 85vh;
+
+        padding: 45px 25px 30px;
+    }
+
+
+    .apology-paper h1 {
+        font-size: 30px;
+    }
+
+
+    .apology-paper p {
+        font-size: 18px;
+
+        line-height: 1.6;
+    }
+
+
+    #apologyNextBtn {
+        width: 100%;
+
+        padding: 13px 15px;
+
+        font-size: 16px;
+    }
+
+}

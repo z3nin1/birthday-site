@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Our Story 💌</title>
+
+    <link rel="stylesheet" href="game.css">
+</head>
+
+<body>
+
+    <!-- ФОН -->
+    <div class="background"></div>
+
+
+    <!-- ЗАГРУЗКА -->
+    <div id="loading">
+        <h1>Loading...</h1>
+    </div>
+
+
+    <!-- ЭКРАН С ДВУМЯ ПИСЬМАМИ -->
+    <main id="letters" class="hidden">
+
+        <div class="letter left"></div>
+
+        <div class="letter right"></div>
+
+        <button id="nextBtn">
+            Продолжить
+        </button>
+
+    </main>
+
+
+    <!-- ЭКРАН С ИЗВИНЕНИЕМ -->
+    <main id="apologyScreen" class="hidden">
+
+        <div class="apology-paper">
+
+            <div class="apology-decoration">✦</div>
+
+            <h1>Мне нужно кое-что сказать...</h1>
+
+            <div class="apology-line"></div>
+
+            <p>
+                Здесь пока находится тестовый текст.
+
+                Позже здесь будет настоящее письмо
+                с извинениями.
+
+                Оно будет длинным и личным.
+            </p>
+
+            <div class="apology-line"></div>
+
+            <button id="apologyNextBtn">
+                Я хочу дочитать до конца
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- ФИНАЛ -->
+    <main id="finalScreen" class="hidden">
+
+        <div class="final-message">
+
+            <div class="final-star">✦</div>
+
+            <h1>Спасибо, что дочитала</h1>
+
+            <p>
+                Здесь будет финальная часть сайта.
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <script src="game.js"></script>
+
+</body>
+
+</html>

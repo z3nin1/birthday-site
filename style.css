@@ -1,0 +1,207 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* ---------------- ФОН ---------------- */
+
+.background{
+
+    position:fixed;
+    inset:0;
+
+    background:url("images/background.png");
+    background-position:center bottom;
+    background-size:cover;
+    background-repeat:no-repeat;
+
+    z-index:-2;
+}
+
+/* ---------------- ГЛАВНЫЙ ЭКРАН ---------------- */
+
+.menu{
+
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:flex-start;
+    align-items:center;
+
+    position:relative;
+}
+
+/* ---------------- ТАБЛИЧКА ---------------- */
+
+.panel{
+
+    width:620px;
+
+    margin-top:55px;
+
+    image-rendering:pixelated;
+
+    z-index:5;
+
+    filter:drop-shadow(0 0 18px rgba(255,210,255,.55));
+}
+
+/* ---------------- КНОПКА ---------------- */
+
+.start{
+
+    width:220px;
+
+    margin-top:-35px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+    z-index:6;
+}
+
+.start:hover{
+
+    transform:scale(1.08);
+
+    filter:drop-shadow(0 0 18px #ffd6ff);
+}
+
+/* ---------------- ПЕРСОНАЖИ ---------------- */
+
+.characters{
+
+    position:absolute;
+
+    bottom:22px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    display:flex;
+
+    align-items:flex-end;
+
+    gap:22px;
+
+    z-index:4;
+}
+
+.char{
+
+    image-rendering:pixelated;
+
+    transition:.25s;
+
+    cursor:pointer;
+
+    transform-origin:bottom center;
+}
+
+/* размеры */
+
+.pink{
+
+    height:165px;
+}
+
+.boy{
+
+    height:170px;
+}
+
+.teddy{
+
+    height:125px;
+
+    margin-bottom:8px;
+}
+
+.blue{
+
+    height:225px;
+
+    margin-bottom:4px;
+}
+
+.small{
+
+    height:170px;
+}
+
+/* эффект игры */
+
+.char:hover{
+
+    transform:
+        translateY(-12px)
+        scale(1.12);
+
+    filter:drop-shadow(0 0 15px rgba(255,255,255,.6));
+}
+/* Плавное исчезновение */
+
+body{
+    opacity:1;
+    transition:opacity .8s ease;
+}
+
+body.fade{
+    opacity:0;
+}
+
+/* АДАПТАЦИЯ СТАРТОВОГО ЭКРАНА ДЛЯ ТЕЛЕФОНА */
+@media (max-width: 700px) {
+
+    .panel {
+        width: 90vw;
+        max-width: 620px;
+        margin-top: 35px;
+    }
+
+    .start {
+        width: 180px;
+        margin-top: -20px;
+    }
+
+    .characters {
+        gap: 8px;
+        bottom: 15px;
+    }
+
+    .char {
+        max-width: 20vw;
+        height: auto;
+    }
+
+    .boy {
+        height: 130px;
+    }
+
+    .teddy {
+        height: 95px;
+    }
+
+    .blue {
+        height: 150px;
+    }
+
+    .small {
+        height: 130px;
+    }
+
+    .pink {
+        height: 125px;
+    }
+}
