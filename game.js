@@ -1,26 +1,15 @@
 document.addEventListener("DOMContentLoaded", () => {
 
     const loading = document.getElementById("loading");
-
     const letters = document.getElementById("letters");
-
     const nextBtn = document.getElementById("nextBtn");
 
-    const apologyScreen =
-        document.getElementById("apologyScreen");
+    const apologyScreen = document.getElementById("apologyScreen");
+    const apologyNextBtn = document.getElementById("apologyNextBtn");
+    const finalScreen = document.getElementById("finalScreen");
 
-    const apologyNextBtn =
-        document.getElementById("apologyNextBtn");
-
-    const finalScreen =
-        document.getElementById("finalScreen");
-
-
-    const leftLetter =
-        document.querySelector(".letter.left");
-
-    const rightLetter =
-        document.querySelector(".letter.right");
+    const leftLetter = document.querySelector(".letter.left");
+    const rightLetter = document.querySelector(".letter.right");
 
 
     // =========================
@@ -44,51 +33,42 @@ document.addEventListener("DOMContentLoaded", () => {
     // ОКНО ПИСЬМА
     // =========================
 
-    function openLetter(title, text) {
+    function openLetter(text) {
 
-        const oldModal =
-            document.querySelector(".letter-modal");
+        const oldModal = document.querySelector(".letter-modal");
 
         if (oldModal) {
             oldModal.remove();
         }
 
-
-        const modal =
-            document.createElement("div");
+        const modal = document.createElement("div");
 
         modal.className = "letter-modal";
-
 
         modal.innerHTML = `
             <div class="letter-window">
 
-                <button class="letter-close">
-                    ×
-                </button>
+                <button class="letter-close">×</button>
 
-                <h2>${title}</h2>
-
-                <div class="letter-divider"></div>
-
-                <p>${text}</p>
+                <div class="letter-text">
+                    ${text}
+                </div>
 
             </div>
         `;
 
-
         document.body.appendChild(modal);
 
 
-        const closeBtn =
-            modal.querySelector(".letter-close");
-
+        // Закрытие по крестику
+        const closeBtn = modal.querySelector(".letter-close");
 
         closeBtn.addEventListener("click", () => {
             modal.remove();
         });
 
 
+        // Закрытие по клику вне письма
         modal.addEventListener("click", (event) => {
 
             if (event.target === modal) {
@@ -110,14 +90,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
         leftLetter.addEventListener("click", () => {
 
-            openLetter(
-                "Письмо I",
-                `
-                Здесь будет настоящее первое письмо.
+            openLetter(`
+                <p>
+                    Поздравляю тебя с днём рождения ❤️
+                </p>
 
-                Пока это тестовый текст.
-                `
-            );
+                <p>
+                    Желаю тебе много счастливых моментов,
+                    исполнения желаний и людей рядом,
+                    с которыми тебе действительно хорошо.
+                </p>
+
+                <p>
+                    Пусть впереди будет много всего хорошего,
+                    нового и запоминающегося.
+                </p>
+            `);
 
         });
 
@@ -134,14 +122,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
         rightLetter.addEventListener("click", () => {
 
-            openLetter(
-                "Письмо II",
-                `
-                Здесь будет настоящее второе письмо.
+            openLetter(`
+                <p>
+                    И ещё кое-что...
+                </p>
 
-                Пока это тестовый текст.
-                `
-            );
+                <p>
+                    Спасибо тебе за всё хорошее,
+                    что было между нами.
+                </p>
+
+                <p>
+                    Несмотря ни на что, я правда ценю
+                    те моменты, которые мы когда-то пережили.
+                </p>
+
+                <p>
+                    ❤️
+                </p>
+            `);
 
         });
 
@@ -149,16 +148,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =========================
-    // ПЕРЕХОД К ИЗВИНЕНИЮ
+    // КНОПКА «ПРОДОЛЖИТЬ»
     // =========================
 
     if (nextBtn) {
 
         nextBtn.addEventListener("click", () => {
 
-            letters.classList.add("hidden");
+            if (letters) {
+                letters.classList.add("hidden");
+            }
 
-            apologyScreen.classList.remove("hidden");
+            if (apologyScreen) {
+                apologyScreen.classList.remove("hidden");
+            }
 
         });
 
@@ -173,9 +176,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         apologyNextBtn.addEventListener("click", () => {
 
-            apologyScreen.classList.add("hidden");
+            if (apologyScreen) {
+                apologyScreen.classList.add("hidden");
+            }
 
-            finalScreen.classList.remove("hidden");
+            if (finalScreen) {
+                finalScreen.classList.remove("hidden");
+            }
 
         });
 
